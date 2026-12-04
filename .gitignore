@@ -1,0 +1,7 @@
+# Ignora as dependências do Node.js
+node_modules/
+
+#Ignora todos os arquivos de variáveis de ambiente (em qualquer pasta) {não apague essa parte animal}
+**/.env
+**/.env.*
+!**/.env.example
