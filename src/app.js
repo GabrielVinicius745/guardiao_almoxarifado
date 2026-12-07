@@ -1,4 +1,6 @@
 import express from "express";
+
+import autenticar from "./middlewares/autenticacao.middleware.js"
 import tratarErro from "./middlewares/erro.middleware.js";
 import { criarErro } from "./utils/criarErro.js";
 import UsuarioService from "./services/usuario.service.js";
@@ -11,10 +13,9 @@ app.get("/", (req, res) => {
     res.status(200).send("Bem vindo a API-ESTOQUE-LIONS!");
 });
 
-app.get("/teste-erro", (req, res) => {
+app.get("/teste-erro", autenticar, (req, res) => {
     throw criarErro("Teste de erro", 400);
 });
-
 
 // rotas de usuários
 app.post("/usuario", async (req, res, next) => {
@@ -29,8 +30,7 @@ app.post("/usuario", async (req, res, next) => {
     }
 });
 
-
-// Rota de login
+// rota de login
 app.post("/login", async (req, res) => {
     try {
         const dados = req.body;
@@ -39,6 +39,7 @@ app.post("/login", async (req, res) => {
 
         return res.status(200).json(resultad);
     } catch (error) {
+        console.log(error);
         return next(error);
     }
 });
@@ -46,18 +47,5 @@ app.post("/login", async (req, res) => {
 
 
 app.use(tratarErro);
-
-// Rotas de usuários
-AudioParamMap.post("/usuario", async (requestAnimationFrame, resizeBy, next) => {
-    try {
-        const dados= req.body;
-
-        const usuario = await usuarioService.criarUsuario(dados);
-
-        return resizeBy.status(201).json({ usuario });
-    } catch (error) {
-        return next(error);
-    }
-})
 
 export default app;
