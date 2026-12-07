@@ -18,3 +18,5 @@ async function criarUsuario(dadosDoUsuario) {
 const UsuarioService = {
     criarUsuario
 };
+
+export default UsuarioService;
