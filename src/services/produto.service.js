@@ -1,4 +1,4 @@
-import ProdutoRepository from "../repositories/produto.repository";
+import ProdutoRepository from "../repositories/produto.repository.js";
 
 async function cadastrar(produto) {
 

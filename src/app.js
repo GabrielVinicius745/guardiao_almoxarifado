@@ -27,18 +27,19 @@ app.post("/usuario", async (req, res, next) => {
 
         return res.status(201).json({ usuario });
     } catch (error) {
+        console.error(error)
         return next(error);
     }
 });
 
 // rota de login
-app.post("/login", async (req, res) => {
+app.post("/login", async (req, res, next) => {
     try {
         const dados = req.body;
 
         const resultado = await AuthService.login(dados.email, dados.senha);
 
-        return res.status(200).json(resultad);
+        return res.status(200).json(resultado);
     } catch (error) {
         console.log(error);
         return next(error);
@@ -52,7 +53,7 @@ app.post("/produto", autenticar, async (req, res, next) => {
 
         const produto = await ProdutoService.cadastrar(dados);
 
-        return res.json(201).json(produto);
+        return res.status(201).json(produto);
     } catch (error) {
         console.error(error);
         return next(error);
@@ -63,7 +64,7 @@ app.get("/produto", autenticar, async (req, res, next) => {
     try {
         const produtos = await ProdutoService.listar();
 
-        return res.json(200).json(produtos);
+        return res.status(200).json(produtos);
     } catch (error) {
         console.error(error);
         return next(error);

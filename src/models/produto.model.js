@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const ProdutoSchema = new mongoose.Schema(
+const produtoSchema = new mongoose.Schema(
     { 
         nome: {
             type: String,

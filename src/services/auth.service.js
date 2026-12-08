@@ -11,7 +11,7 @@ function gerarToken(usuario) {
     }
 
     const dadosDoToken = {
-        id: usuario_id.toString(),
+        id: usuario.toString(),
         email: usuario.email
     };
 
