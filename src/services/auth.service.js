@@ -11,12 +11,12 @@ function gerarToken(usuario) {
     }
 
     const dadosDoToken = {
-        id: usuario.toString(),
+        id: usuario.id.toString(),
         email: usuario.email
     };
 
     const opcoesDoToken = {
-        expiresIn: "5m"
+        expiresIn: "30m"
     };
 
     const token = jwt.sign(
