@@ -1,5 +1,5 @@
 
-import Usuariorepository from "../repositories/usuario.repository.js";
+import UsuarioRepository from "../repositories/usuario.repository.js";
 import { hashPassword } from "../utils/hash-password.js";
 
 async function criarUsuario(dadosDoUsuario) {
