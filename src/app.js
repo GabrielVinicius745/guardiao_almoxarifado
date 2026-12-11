@@ -50,7 +50,7 @@ app.post("/login", async (req, res, next) => {
 // rota de produtos
 app.post("/produto", autenticar, async (req, res, next) => {
     try {
-        const dados =req.body;
+        const dados = req.body;
 
         const produto = await ProdutoService.cadastrar(dados);
 
@@ -72,7 +72,7 @@ app.get("/produto", autenticar, async (req, res, next) => {
     }
 });
 
-// rotas de movimentação
+// rotas de movimentação de produtos
 app.post("/movimentacao", autenticar, async (req, res, next) => {
     try {
         const dados = req.body;
